@@ -1,4 +1,5 @@
 {%- assign years = site.time | date: "%Y" | minus: site.swift_since -%}
+{%- assign teams = site.data.career | where_exp: "item", "item.role" -%}
 <section class="manifesto pin" id="about" data-progress="pin">
   <div class="pin__stage manifesto__stage">
     <div class="wrap">
@@ -24,9 +25,18 @@
       <p class="stat__label">Apple platforms — <br>iOS, iPadOS, macOS, watchOS</p>
     </div>
     <div class="stat reveal" style="--d:2">
-      <p class="stat__num"><span data-count="58">58</span></p>
-      <p class="stat__label">public repositories <br>on GitHub</p>
+      <p class="stat__num"><span data-count="{{ teams.size }}">{{ teams.size }}</span></p>
+      <p class="stat__label">product teams, <br>from streaming to banking</p>
     </div>
+  </div>
+
+  <div class="shipped reveal">
+    <p class="shipped__label">Shipped with</p>
+    <ul class="shipped__list">
+      {%- for team in teams reversed %}
+      <li>{{ team.title }}</li>
+      {%- endfor %}
+    </ul>
   </div>
   </div>
 </section>

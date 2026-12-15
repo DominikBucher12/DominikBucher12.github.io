@@ -257,31 +257,34 @@ code, kbd, pre { font-family: var(--mono); }
 .hero__glow {
   position: absolute; inset: 0;
   background:
-    radial-gradient(48% 52% at 74% 44%, rgba(var(--green-rgb), 0.13), transparent 72%),
-    radial-gradient(36% 40% at 82% 70%, rgba(255, 255, 255, 0.05), transparent 70%);
+    radial-gradient(40% 52% at 73% 46%, rgba(var(--green-rgb), 0.2), transparent 72%),
+    radial-gradient(30% 36% at 80% 74%, rgba(255, 255, 255, 0.06), transparent 70%);
   opacity: calc(1 - var(--p, 0) * 1.2);
 }
 
 .hero__portrait {
   position: absolute;
-  right: calc(50% - min(50vw, 780px) - 3vw);
+  right: calc(50% - min(50vw, 780px) - 1vw);
   bottom: 0;
-  height: min(96vh, 66vw); height: min(96svh, 66vw);
-  aspect-ratio: 1;
-  mix-blend-mode: screen;               /* the photo's black backdrop melts into the page */
-  transform-origin: 50% 42%;
-  transform: scale(calc(1 + var(--p, 0) * 0.16));
+  height: min(90vh, 70vw); height: min(90svh, 70vw);
+  aspect-ratio: 1120 / 1220;
+  transform-origin: 58% 36%;
+  transform: scale(calc(1 + var(--p, 0) * 0.14));
   opacity: calc(1 - var(--p, 0) * 1.15);
   will-change: transform, opacity;
-  -webkit-mask-image: linear-gradient(#000 74%, transparent 99%);
-  mask-image: linear-gradient(#000 74%, transparent 99%);
+  /* The cut-out ends where the café table and a glass were, so it dissolves
+     towards the bottom and the right edge before reaching them. */
+  -webkit-mask-image: linear-gradient(#000 58%, transparent 94%), linear-gradient(90deg, #000 72%, transparent 90%);
+  mask-image: linear-gradient(#000 58%, transparent 94%), linear-gradient(90deg, #000 72%, transparent 90%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .hero__portrait img {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
   animation: portrait-in 1.8s var(--ease) 0.1s backwards;
 }
 @keyframes portrait-in {
-  from { opacity: 0; transform: scale(1.07); }
+  from { opacity: 0; transform: translate3d(0, 20px, 0) scale(1.04); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -361,15 +364,15 @@ code, kbd, pre { font-family: var(--mono); }
   .hero { height: 150vh; }
   .hero__stage { align-items: flex-end; }
   .hero__glow {
-    background: radial-gradient(70% 40% at 50% 28%, rgba(var(--green-rgb), 0.14), transparent 72%);
+    background: radial-gradient(64% 34% at 54% 27%, rgba(var(--green-rgb), 0.22), transparent 72%);
   }
   .hero__portrait {
     right: auto; bottom: auto;
-    top: 0; left: 50%;
-    height: 50vh; height: 50svh;
-    margin-left: -25vh; margin-left: -25svh;
-    -webkit-mask-image: linear-gradient(#000 60%, transparent 94%);
-    mask-image: linear-gradient(#000 60%, transparent 94%);
+    top: 26px; left: 50%;
+    height: 52vh; height: 52svh;
+    margin-left: -26.500vh; margin-left: -26.500svh;
+    -webkit-mask-image: linear-gradient(#000 52%, transparent 90%), linear-gradient(90deg, #000 72%, transparent 90%);
+    mask-image: linear-gradient(#000 52%, transparent 90%), linear-gradient(90deg, #000 72%, transparent 90%);
   }
   .hero__copy { max-width: none; padding-bottom: clamp(28px, 6vh, 56px); }
   .hero__title { font-size: clamp(2.25rem, 10.4vw, 3.75rem); margin-top: 14px; }
@@ -419,6 +422,18 @@ code, kbd, pre { font-family: var(--mono); }
   padding-right: 0.06em;
 }
 .stat__label { margin-top: 18px; color: var(--ink-2); font-size: clamp(0.9375rem, 1.3vw, 1.125rem); line-height: 1.4; }
+
+.shipped { margin-top: clamp(48px, 7vw, 96px); }
+.shipped__label { font: 500 14px/1.4 var(--mono); color: var(--ink-3); }
+.shipped__label::before { content: "> "; color: var(--green); }
+.shipped__list {
+  margin-top: 16px;
+  display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 3vw, 44px);
+  font-size: clamp(1.375rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.25;
+  color: var(--ink-3);
+}
+.shipped__list li { transition: color 0.3s; }
+.shipped__list li:hover { color: var(--ink); }
 
 @media (max-width: 700px) {
   .stats__grid { grid-template-columns: 1fr; border-top: 0; }
@@ -623,6 +638,7 @@ code, kbd, pre { font-family: var(--mono); }
   transition: transform 0.6s var(--ease), border-color 0.4s;
 }
 .card--wide { grid-column: span 4; }
+.card--half { grid-column: span 3; }
 .card::before {           /* pointer-tracked sheen */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.07), transparent 60%);
@@ -765,23 +781,6 @@ code, kbd, pre { font-family: var(--mono); }
 .watch__bars i:nth-child(5n)  { animation-delay: -0.2s; animation-duration: 1.1s; }
 @keyframes bar { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
 
-/* Recycle Me */
-.card__visual--app { flex-direction: column; gap: 22px; }
-.appicon {
-  width: 104px; height: 104px;
-  display: grid; place-items: center;
-  border-radius: 25px;
-  background: linear-gradient(160deg, #a6f283, #3aa329);
-  color: #06250a;
-  box-shadow: 0 24px 50px -14px rgba(var(--green-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px; }
-.chips li {
-  padding: 4px 10px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  font: 500 11.500px/1.5 var(--mono); color: var(--ink-2);
-}
-
 .work__more {
   margin-top: clamp(32px, 4vw, 56px);
   display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline;
@@ -790,12 +789,12 @@ code, kbd, pre { font-family: var(--mono); }
 
 @media (max-width: 1020px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card { grid-column: span 1; }
+  .card, .card--half { grid-column: span 1; }
   .card--wide { grid-column: span 2; }
 }
 @media (max-width: 640px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
-  .card, .card--wide { grid-column: auto; }
+  .card, .card--wide, .card--half { grid-column: auto; }
   .card__visual { height: 230px; }
 }
 
@@ -843,6 +842,21 @@ html:not(.js) .timeline__dot {
   margin-top: 6px;
   font-size: clamp(1.5rem, 2.7vw, 2.375rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
 }
+.timeline__role { margin-top: 8px; font-size: clamp(1rem, 1.3vw, 1.125rem); font-weight: 600; color: var(--ink); }
+.timeline__item--milestone .timeline__title { color: var(--ink-2); }
+.commits {
+  margin-top: 4px; padding: 14px 16px;
+  max-width: 34em;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px;
+  font: 500 13px/1.55 var(--mono); color: var(--ink-2);
+}
+.commits__label { color: var(--ink-3); margin-bottom: 6px; }
+.commits__label::before { content: "# "; }
+.commits li { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; padding: 3px 0; }
+.commits li::before { content: none; }
+.commits__year { color: var(--green); }
+.commits__year::before { content: "+ "; }
+.commits b { font-weight: 600; color: var(--ink); }
 .timeline__text { margin: 12px 0 16px; max-width: 32em; color: var(--ink-2); font-size: clamp(1rem, 1.3vw, 1.125rem); }
 
 @media (max-width: 860px) {
