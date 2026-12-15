@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="article wrap wrap--narrow">
   <header class="article__head">
-    <p class="prompt"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> cat {{ page.url | replace: '/', '' | default: 'page' }}.md</p>
+    <p class="prompt"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> cat {{ page.url | split: '/' | join: '.' | remove_first: '.' | default: 'page' }}.md</p>
     <h1 class="article__title">{{ page.title }}</h1>
   </header>
   <div class="prose">

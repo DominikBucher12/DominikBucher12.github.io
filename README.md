@@ -13,6 +13,11 @@ No theme, no CSS framework, no JavaScript dependencies.
 | Technology marquee | `_data/stack.yml` |
 | Hero, intro paragraph, project cards, contact section | `_includes/home/*.html` |
 | Blog posts | `_posts/` |
+| Shared privacy policy for the apps (`/privacy/`, Czech at `/privacy/cs/`) | `privacy.md`, `privacy-cs.md` |
+| Walkdrobe privacy policy and support page (`/walkdrobe/privacy/`, `/walkdrobe/privacy/cs/`, `/walkdrobe/support/`) | `walkdrobe/` |
+
+The privacy and support pages are public but deliberately not linked from the rest of the site, and `noindex: true`
+in their front matter keeps them out of search engines.
 
 ## How it is built
 
