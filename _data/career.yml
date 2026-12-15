@@ -9,7 +9,7 @@
 
 - period: "2014"
   title: Swift, from day one
-  text: Started building for iOS the year Apple released Swift — and never looked back.
+  text: Started building for iOS the year Apple released Swift and never looked back.
 
 - period: "2015 – 2017"
   title: KSWR
@@ -46,7 +46,7 @@
 - period: "2022 – Now"
   title: Paylocity
   role: Senior Software Engineer
-  text: Senior engineer at Paylocity, the HR and payroll platform — and open to freelance projects on the side.
+  text: Senior engineer at Paylocity, the HR and payroll platform. Open to freelance projects on the side.
   current: true
   side:
     - year: 2023

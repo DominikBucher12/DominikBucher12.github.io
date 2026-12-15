@@ -5,7 +5,7 @@
   points: [Native iOS, iPadOS & macOS, SwiftUI & UIKit, App Store release]
 
 - title: Scale and stabilise
-  text: I join an existing codebase and make it testable, modular and pleasant to work in — without stopping the release train.
+  text: I join an existing codebase and make it testable, modular and pleasant to work in, without stopping the release train.
   points: [Architecture & refactoring, Unit & UI tests, Legacy Objective-C]
 
 - title: Automation and tooling

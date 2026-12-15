@@ -2,7 +2,7 @@
 {%- if page.url == "/" -%}{%- assign base = "" -%}{%- else -%}{%- assign base = home -%}{%- endif -%}
 <header class="nav" id="nav">
   <div class="nav__inner">
-    <a class="brand" href="{% if page.url == '/' %}#top{% else %}{{ home }}{% endif %}" aria-label="{{ site.title }} — home">
+    <a class="brand" href="{% if page.url == '/' %}#top{% else %}{{ home }}{% endif %}" aria-label="{{ site.title }}, home">
       <span class="brand__name">{{ site.handle }}</span>
       <span class="brand__sign">&gt;</span>
       <span class="cursor" aria-hidden="true"></span>

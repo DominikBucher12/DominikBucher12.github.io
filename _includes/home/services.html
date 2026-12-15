@@ -8,7 +8,6 @@
     <div class="services__grid">
       {%- for service in site.data.services %}
       <article class="service reveal" style="--d:{{ forloop.index0 }}">
-        <p class="service__num">0{{ forloop.index }}</p>
         <h3 class="service__title">{{ service.title }}</h3>
         <p class="service__text">{{ service.text }}</p>
         <ul class="service__points">

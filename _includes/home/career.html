@@ -4,7 +4,7 @@
       <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> git log --reverse</p>
       <h2 class="section__title reveal" style="--d:1">Career, <span class="dim">commit by commit.</span></h2>
       <p class="section__lede reveal" style="--d:2">
-        Over a decade on Apple platforms — product teams on the main branch, open-source tooling on the side.
+        Over a decade on Apple platforms. Product teams on the main branch, open-source tooling on the side.
       </p>
     </header>
 
@@ -25,7 +25,7 @@
           <p class="commits__label">on the side</p>
           <ul>
             {%- for commit in item.side %}
-            <li><span class="commits__year">{{ commit.year }}</span><span><b>{{ commit.name }}</b> — {{ commit.note }}</span></li>
+            <li><span class="commits__year">{{ commit.year }}</span><span><b>{{ commit.name }}</b>: {{ commit.note }}</span></li>
             {%- endfor %}
           </ul>
         </div>
