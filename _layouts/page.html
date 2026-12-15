@@ -1,30 +1,12 @@
 ---
-layout: compress
+layout: default
 ---
-
-<!DOCTYPE html>
-<html>
-{% include head.html %}
-
-<body>
-    {% include navbar.html %}
-    <section class="hero is-fullheight">
-        <div class="hero-body">
-            <div class="container has-text-centered" id="page-section">
-                <div class="section">
-                    <h1 class="title is-1 is-uppercase has-text-weight-bold">
-                        {{page.title}}
-                    </h1>
-                    <hr class="has-background-black">
-                    <div class="content is-marginless">
-                        {{ content }}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--Footer begins here-->
-    {% include footer.html %}
-</body>
-
-</html>
+<article class="article wrap wrap--narrow">
+  <header class="article__head">
+    <p class="prompt"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> cat {{ page.url | replace: '/', '' | default: 'page' }}.md</p>
+    <h1 class="article__title">{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

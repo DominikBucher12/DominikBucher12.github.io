@@ -1,0 +1,13 @@
+# "What I can do for you" cards on the homepage.
+
+- title: Apps from scratch
+  text: From an empty Xcode project to App Store review. Swift, SwiftUI and UIKit, with an architecture that survives version 2.0.
+  points: [Native iOS, iPadOS & macOS, SwiftUI & UIKit, App Store release]
+
+- title: Scale and stabilise
+  text: I join an existing codebase and make it testable, modular and pleasant to work in — without stopping the release train.
+  points: [Architecture & refactoring, Unit & UI tests, Legacy Objective-C]
+
+- title: Automation and tooling
+  text: Build pipelines, release automation, scripts, Xcode extensions. If your team does it twice, I make the machine do it.
+  points: [CI/CD & fastlane, Xcode extensions, Developer tooling]

@@ -1,0 +1,32 @@
+{%- assign years = site.time | date: "%Y" | minus: site.swift_since -%}
+<section class="manifesto pin" id="about" data-progress="pin">
+  <div class="pin__stage manifesto__stage">
+    <div class="wrap">
+      <p class="manifesto__text" data-words>
+        I've been building for Apple platforms since Swift came out in {{ site.swift_since }}.
+        I know how to take an app from nothing, test it, and keep it scalable when the team
+        and the codebase grow. And whatever is repetitive, I automate.
+        <em>My home is my terminal.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="In numbers">
+  <div class="wrap">
+  <div class="stats__grid">
+    <div class="stat reveal" style="--d:0">
+      <p class="stat__num"><span data-count="{{ years }}">{{ years }}</span></p>
+      <p class="stat__label">years writing Swift, <br>since version 1.0</p>
+    </div>
+    <div class="stat reveal" style="--d:1">
+      <p class="stat__num"><span data-count="4">4</span></p>
+      <p class="stat__label">Apple platforms — <br>iOS, iPadOS, macOS, watchOS</p>
+    </div>
+    <div class="stat reveal" style="--d:2">
+      <p class="stat__num"><span data-count="58">58</span></p>
+      <p class="stat__label">public repositories <br>on GitHub</p>
+    </div>
+  </div>
+  </div>
+</section>

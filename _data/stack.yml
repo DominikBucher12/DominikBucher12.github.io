@@ -1,0 +1,21 @@
+# Technology marquee on the homepage — two rows scrolling in opposite directions.
+
+row_one:
+  - Swift
+  - SwiftUI
+  - UIKit
+  - AppKit
+  - Objective-C
+  - TextKit 2
+  - XcodeKit
+  - watchOS
+
+row_two:
+  - Xcode
+  - fastlane
+  - CI/CD
+  - Git
+  - Ruby
+  - Shell
+  - Unit & UI testing
+  - App Store Connect

@@ -1,0 +1,184 @@
+{%- assign gh = "https://github.com/" | append: site.github_username -%}
+<section class="section work" id="work">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> ls ~/work</p>
+      <h2 class="section__title reveal" style="--d:1">Things I built <span class="dim">because I needed them.</span></h2>
+    </header>
+  </div>
+
+  {%- comment %} ───── Muline: scroll-driven demo ───── {% endcomment %}
+  <div class="muline pin" data-progress="pin" data-scene="muline">
+    <div class="pin__stage muline__stage">
+      <div class="wrap muline__grid">
+        <div class="muline__copy">
+          <p class="eyebrow">Xcode Source Editor Extension</p>
+          <h3 class="muline__title">Muline</h3>
+          <p class="muline__text">
+            Long signatures are hard to read and worse to review. Muline breaks function
+            parameters onto their own lines — one command, straight from Xcode's Editor menu.
+          </p>
+          <a class="link-arrow" href="{{ '/blog/muline-extension' | relative_url }}">Read the write-up {% include icon.html name="arrow" %}</a>
+          <p class="muline__hint" aria-hidden="true"><span class="muline__hint-bar"><span></span></span>Keep scrolling to run it</p>
+        </div>
+
+        <div class="muline__demo" aria-hidden="true">
+          <div class="hud"><kbd>Editor</kbd><span>›</span><kbd>Muline</kbd></div>
+          <div class="editor">
+            <div class="editor__bar">
+              <span class="editor__dots"><i></i><i></i><i></i></span>
+              <span class="editor__file">ProfileFactory.swift</span>
+            </div>
+            <div class="editor__body">
+              <div class="editor__gutter">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span class="ln" style="--k:1">6</span><span class="ln" style="--k:2">7</span><span class="ln" style="--k:3">8</span>
+                <span class="ln" style="--k:4">9</span><span class="ln" style="--k:5">10</span><span class="ln" style="--k:6">11</span>
+              </div>
+              <div class="editor__scroll">
+                <div class="code">
+                  <span class="code__sel"></span>
+                  <span class="tok" style="--x0:0;--x1:0;--y1:0"><i class="k">func</i> <i class="f">makeProfile</i>(</span>
+                  <span class="tok" data-tok style="--x0:17;--x1:4;--y1:1">title: <i class="t">String</i>,</span>
+                  <span class="tok" data-tok style="--x0:32;--x1:4;--y1:2">subtitle: <i class="t">String</i>?,</span>
+                  <span class="tok" data-tok style="--x0:51;--x1:4;--y1:3">isEnabled: <i class="t">Bool</i>,</span>
+                  <span class="tok" data-tok style="--x0:68;--x1:4;--y1:4">animated: <i class="t">Bool</i>,</span>
+                  <span class="tok" data-tok style="--x0:84;--x1:4;--y1:5">completion: (() -&gt; <i class="t">Void</i>)?</span>
+                  <span class="tok" data-tok style="--x0:109;--x1:0;--y1:6">) -&gt; <i class="t">UIViewController</i> {</span>
+                  <span class="tok" data-body style="--x0:4;--x1:4;--y0:1;--y1:7"><i class="k">let</i> vc = <i class="t">ProfileViewController</i>()</span>
+                  <span class="tok" data-body style="--x0:4;--x1:4;--y0:2;--y1:8">vc.<i class="f">configure</i>(title, subtitle)</span>
+                  <span class="tok" data-body style="--x0:4;--x1:4;--y0:3;--y1:9"><i class="k">return</i> vc</span>
+                  <span class="tok" data-body style="--x0:0;--x1:0;--y0:4;--y1:10">}</span>
+                </div>
+              </div>
+            </div>
+            <div class="editor__status">
+              <span>Swift</span>
+              <span>longest line <b data-cols>36</b> columns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment %} ───── Bento grid ───── {% endcomment %}
+  <div class="wrap">
+    <div class="bento">
+
+      <article class="card card--wide reveal">
+        <div class="card__visual card__visual--touchbar" aria-hidden="true">
+          <div class="touchbar">
+            <span class="tb tb--esc">esc</span>
+            <span class="tb tb--icon" style="--k:0"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M4 2.500v11l9-5.500z" fill="currentColor"/></svg>Run</span>
+            <span class="tb tb--icon" style="--k:1"><svg viewBox="0 0 16 16" width="12" height="12"><rect x="3" y="3" width="10" height="10" rx="1.500" fill="currentColor"/></svg>Stop</span>
+            <span class="tb" style="--k:2">Build</span>
+            <span class="tb" style="--k:3">Test</span>
+            <span class="tb" style="--k:4">Clean</span>
+            <span class="tb" style="--k:5">Navigator</span>
+            <span class="tb" style="--k:6">Step over</span>
+            <span class="tb" style="--k:7">Open quickly</span>
+            <span class="tb" style="--k:8">Assistant</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta"><span>macOS app</span><span>Swift · Objective-C</span><span class="card__stars">{% include icon.html name="star" %}45</span></div>
+          <h3 class="card__title">XTouchBar</h3>
+          <p class="card__text">Xcode's commands, one tap away. Build, run, test and navigate from the Touch Bar — without remembering a single shortcut. It follows whichever app is frontmost and gets out of the way when you leave Xcode.</p>
+          <a class="link-arrow" href="{{ gh }}/XTouchBar" target="_blank" rel="noopener">View on GitHub {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:1">
+        <div class="card__visual card__visual--note" aria-hidden="true">
+          <div class="note">
+            <p class="note__title">Release checklist</p>
+            <ul>
+              <li style="--k:0">Bump version</li>
+              <li style="--k:1">Run the test suite</li>
+            </ul>
+            <ol>
+              <li style="--k:2">Archive</li>
+              <li style="--k:3">Upload to TestFlight</li>
+              <li style="--k:4">Ship it<span class="cursor"></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta"><span>Guide + sample</span><span>Swift</span><span class="card__stars">{% include icon.html name="star" %}15</span></div>
+          <h3 class="card__title">TextKit 2 Interactive Lists</h3>
+          <p class="card__text">The missing guide to <code>NSTextList</code>: bulleted and numbered lists that behave the way they do in Notes.</p>
+          <a class="link-arrow" href="{{ gh }}/TextKit2-Interactive-Lists" target="_blank" rel="noopener">View on GitHub {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__visual card__visual--code" aria-hidden="true">
+          <div class="snippet">
+            <span class="snippet__line"><i class="k">enum</i> <i class="t">Route</i> {</span>
+            <span class="snippet__line">  <i class="k">case</i> home, profile, settings</span>
+            <span class="snippet__line">}</span>
+            <span class="snippet__line snippet__line--gen snippet__line--first" style="--k:0"><i class="k">switch</i> route {</span>
+            <span class="snippet__line snippet__line--gen" style="--k:1"><i class="k">case</i> .<i class="f">home</i>:</span>
+            <span class="snippet__line snippet__line--gen" style="--k:2"><i class="k">case</i> .<i class="f">profile</i>:</span>
+            <span class="snippet__line snippet__line--gen" style="--k:3"><i class="k">case</i> .<i class="f">settings</i>:</span>
+            <span class="snippet__line snippet__line--gen" style="--k:4">}</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta"><span>Xcode extension</span><span>Swift</span><span class="card__stars">{% include icon.html name="star" %}13</span></div>
+          <h3 class="card__title">BEExtension</h3>
+          <p class="card__text">An XcodeKit extension that turns enum cases into variables and exhaustive <code>switch</code> statements, so you never type them by hand.</p>
+          <a class="link-arrow" href="{{ gh }}/BEExtension" target="_blank" rel="noopener">View on GitHub {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:1">
+        <div class="card__visual card__visual--watch" aria-hidden="true">
+          <div class="watch">
+            <div class="watch__screen">
+              <span class="watch__label">CUSTOM FACE</span>
+              <span class="watch__time" data-clock>09<b>:</b>41</span>
+              <span class="watch__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta"><span>Research</span><span>Objective-C</span></div>
+          <h3 class="card__title">Watch face experiments</h3>
+          <p class="card__text">Apple doesn't allow third-party watch faces. This is a research lab for loading custom ones anyway — in the watchOS simulator, through private APIs.</p>
+          <a class="link-arrow" href="{{ gh }}/Watchface-experiments" target="_blank" rel="noopener">View on GitHub {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:2">
+        <div class="card__visual card__visual--app" aria-hidden="true">
+          <div class="appicon">
+            <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 13.500l4-6.500a3.500 3.500 0 0 1 6 0l5.500 9"/><path d="M33.500 10.500l-1 5.500-5.500-1"/>
+              <path d="M38 24l3.500 6a3.500 3.500 0 0 1-3 5.250H28"/><path d="M32 31l-4 4.250 4 4.250"/>
+              <path d="M19 35.250H9.500a3.500 3.500 0 0 1-3-5.250l5-8.500"/><path d="M6.500 24l5-2.500 2.500 5"/>
+            </svg>
+          </div>
+          <ul class="chips">
+            <li style="--k:0">No accounts</li>
+            <li style="--k:1">No tracking</li>
+            <li style="--k:2">On-device only</li>
+          </ul>
+        </div>
+        <div class="card__body">
+          <div class="card__meta"><span>iOS app</span><span>Swift</span></div>
+          <h3 class="card__title">Recycle Me</h3>
+          <p class="card__text">An iOS app that's private by design: no sign-up, no analytics, no servers. Everything it knows stays on your phone.</p>
+          <a class="link-arrow" href="{{ '/recycle-me-privacy-policy/' | relative_url }}">Privacy policy {% include icon.html name="arrow" %}</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="work__more reveal">
+      More on GitHub — Xcode file templates, macOS appearance themes, an IDEKit class dump.
+      <a class="link-arrow" href="{{ gh }}?tab=repositories" target="_blank" rel="noopener">Browse all repositories {% include icon.html name="arrow-up-right" %}</a>
+    </p>
+  </div>
+</section>

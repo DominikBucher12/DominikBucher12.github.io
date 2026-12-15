@@ -2,6 +2,8 @@
 layout: page
 title: Privacy Policy – Recycle Me
 permalink: /recycle-me-privacy-policy/
+lang: cs
+description: Zásady ochrany osobních údajů aplikace Recycle Me.
 ---
 
 # Zásady ochrany osobních údajů – Recycle Me

@@ -1,0 +1,42 @@
+# Career timeline shown on the homepage, oldest first.
+# Add employers and client projects here — each entry takes:
+#   period: short label on the left ("2019 – 2022", "Now", …)
+#   title:  role, company or project
+#   text:   one or two sentences
+#   tags:   optional list of technologies
+
+- period: "2014"
+  title: Swift, from day one
+  text: Started building for iOS the year Apple released Swift — and never looked back.
+  tags: [Swift, iOS]
+
+- period: "2017"
+  title: First Xcode tooling in the open
+  text: Published BEExtension, an XcodeKit source editor extension, followed by Xcode file templates and experiments in theming macOS itself.
+  tags: [XcodeKit, Shell, macOS]
+
+- period: "2020"
+  title: XTouchBar
+  text: Built a macOS app that puts Xcode's commands on the Touch Bar. Still maintained today, and my most-starred project.
+  tags: [AppKit, Swift, Objective-C]
+
+- period: "2023"
+  title: Muline
+  text: Built an Xcode extension that breaks long function signatures into readable, reviewable lines.
+  tags: [XcodeKit, AST]
+
+- period: "2024"
+  title: Deep in TextKit 2
+  text: Wrote the missing guide to NSTextList — interactive bulleted and numbered lists that behave like Notes — and started reverse-engineering watchOS watch faces.
+  tags: [TextKit 2, UIKit, watchOS]
+
+- period: "2026"
+  title: Recycle Me
+  text: Built an iOS app that works fully offline and collects no data at all.
+  tags: [iOS, Privacy]
+
+- period: "Now"
+  title: Paylocity · Prague
+  text: iOS engineering by day — and open to freelance projects.
+  tags: [Swift, iOS]
+  current: true

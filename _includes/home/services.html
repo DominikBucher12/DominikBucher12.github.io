@@ -1,0 +1,36 @@
+<section class="section services light" id="services">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> man {{ site.handle }}</p>
+      <h2 class="section__title reveal" style="--d:1">What I can do <span class="dim">for your product.</span></h2>
+    </header>
+
+    <div class="services__grid">
+      {%- for service in site.data.services %}
+      <article class="service reveal" style="--d:{{ forloop.index0 }}">
+        <p class="service__num">0{{ forloop.index }}</p>
+        <h3 class="service__title">{{ service.title }}</h3>
+        <p class="service__text">{{ service.text }}</p>
+        <ul class="service__points">
+          {%- for point in service.points %}
+          <li>{{ point }}</li>
+          {%- endfor %}
+        </ul>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Technologies I work with" data-progress="view">
+    <ul class="marquee__row">
+      {%- for i in (1..3) %}{% for item in site.data.stack.row_one %}
+      <li{% unless i == 1 %} aria-hidden="true"{% endunless %}>{{ item }}</li>
+      {%- endfor %}{% endfor %}
+    </ul>
+    <ul class="marquee__row marquee__row--reverse">
+      {%- for i in (1..3) %}{% for item in site.data.stack.row_two %}
+      <li{% unless i == 1 %} aria-hidden="true"{% endunless %}>{{ item }}</li>
+      {%- endfor %}{% endfor %}
+    </ul>
+  </div>
+</section>

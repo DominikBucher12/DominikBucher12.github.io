@@ -1,0 +1,42 @@
+<section class="hero pin" id="top" data-progress="pin">
+  <div class="pin__stage hero__stage">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <div class="hero__portrait">
+      <img
+        src="{{ '/assets/images/portrait-1400.jpg' | relative_url }}"
+        srcset="{{ '/assets/images/portrait-720.jpg' | relative_url }} 720w, {{ '/assets/images/portrait-1400.jpg' | relative_url }} 1400w"
+        sizes="(max-width: 860px) 120vw, 60vw"
+        width="1400" height="1399"
+        alt="Portrait of {{ site.author.name }}"
+        fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="prompt intro" style="--i:0">
+          <span class="prompt__host">{{ site.handle }}</span>
+          <span class="prompt__sign">&gt;</span>
+          <span class="prompt__cmd">whoami</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <h1 class="hero__title">
+          <span class="intro" style="--i:1">{{ site.author.name }}.</span>
+          <span class="intro dim" style="--i:2">iOS &amp; macOS developer.</span>
+        </h1>
+        <p class="hero__lede intro" style="--i:3">
+          Freelance engineer based in {{ site.location }}. I've been writing Swift since the day it shipped —
+          taking apps from the first commit to the App Store, and building the tooling around them.
+        </p>
+        <div class="hero__actions intro" style="--i:4">
+          <a class="btn btn--primary" href="#contact">Get in touch</a>
+          <a class="link-arrow" href="#work">See the work {% include icon.html name="arrow" %}</a>
+        </div>
+        {%- if site.available %}
+        <p class="status intro" style="--i:5"><span class="status__dot" aria-hidden="true"></span>Available for freelance projects</p>
+        {%- endif %}
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true"><span></span></div>
+  </div>
+</section>

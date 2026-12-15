@@ -1,0 +1,31 @@
+<section class="contact" id="contact" data-progress="view">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="wrap contact__inner">
+    <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> open mailto:<span class="cursor" aria-hidden="true"></span></p>
+    <h2 class="contact__title">Have an app in mind? <span class="dim">Let's talk.</span></h2>
+    <p class="contact__lede reveal">
+      Mobile development, git, Apple — or cars. I'm happy to talk about any of them.
+      Tell me what you're building and I'll get back to you.
+    </p>
+
+    <div class="contact__actions reveal" style="--d:1">
+      <a class="btn btn--primary btn--large" href="mailto:{{ site.email }}">{% include icon.html name="mail" %}<span>{{ site.email }}</span></a>
+      <button class="btn btn--ghost btn--large" type="button" data-copy="{{ site.email }}">{% include icon.html name="copy" %}<span data-copy-label>Copy address</span></button>
+    </div>
+
+    <ul class="socials reveal" style="--d:2">
+      {%- if site.github_username %}
+      <li><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="me noopener">{% include icon.html name="github" %}<span>GitHub</span></a></li>
+      {%- endif %}
+      {%- if site.linkedin_username %}
+      <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="me noopener">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a></li>
+      {%- endif %}
+      {%- if site.twitter_username %}
+      <li><a href="https://x.com/{{ site.twitter_username }}" target="_blank" rel="me noopener">{% include icon.html name="x" %}<span>X</span></a></li>
+      {%- endif %}
+      {%- if site.instagram_username %}
+      <li><a href="https://www.instagram.com/{{ site.instagram_username }}" target="_blank" rel="me noopener">{% include icon.html name="instagram" %}<span>Instagram</span></a></li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>

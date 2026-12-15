@@ -1,0 +1,34 @@
+<section class="section career" id="career">
+  <div class="wrap career__grid">
+    <header class="career__head">
+      <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> git log --reverse</p>
+      <h2 class="section__title reveal" style="--d:1">Career, <span class="dim">commit by commit.</span></h2>
+      <p class="section__lede reveal" style="--d:2">
+        Over a decade on Apple platforms — shipping apps, and sharpening the tools that ship them.
+      </p>
+    </header>
+
+    <div class="timeline" data-progress="timeline" data-scene="timeline">
+      <span class="timeline__rail" aria-hidden="true"><span></span></span>
+      <ol class="timeline__list">
+      {%- for item in site.data.career %}
+      <li class="timeline__item{% if item.current %} is-current{% endif %}">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <p class="timeline__period">{{ item.period }}</p>
+        <div class="timeline__body">
+          <h3 class="timeline__title">{{ item.title }}</h3>
+          <p class="timeline__text">{{ item.text }}</p>
+          {%- if item.tags %}
+          <ul class="tags">
+            {%- for tag in item.tags %}
+            <li>{{ tag }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

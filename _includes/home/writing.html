@@ -1,0 +1,16 @@
+{%- if site.posts.size > 0 %}
+<section class="section writing" id="writing">
+  <div class="wrap">
+    <header class="section__head section__head--row">
+      <div>
+        <p class="prompt reveal"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> tail blog/</p>
+        <h2 class="section__title reveal" style="--d:1">Writing.</h2>
+      </div>
+      <a class="link-arrow reveal" style="--d:2" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+    </header>
+
+    {%- assign latest = site.posts | slice: 0, 3 %}
+    {% include post-list.html posts=latest %}
+  </div>
+</section>
+{%- endif %}

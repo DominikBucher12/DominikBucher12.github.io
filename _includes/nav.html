@@ -1,0 +1,34 @@
+{%- assign home = '/' | relative_url -%}
+{%- if page.url == "/" -%}{%- assign base = "" -%}{%- else -%}{%- assign base = home -%}{%- endif -%}
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="{% if page.url == '/' %}#top{% else %}{{ home }}{% endif %}" aria-label="{{ site.title }} — home">
+      <span class="brand__name">{{ site.handle }}</span>
+      <span class="brand__sign">&gt;</span>
+      <span class="cursor" aria-hidden="true"></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="{{ base }}#work" data-nav="work">Work</a>
+      <a href="{{ base }}#career" data-nav="career">Career</a>
+      <a href="{{ base }}#services" data-nav="services">Services</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.layout == 'blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
+    </nav>
+
+    <a class="btn btn--small nav__cta" href="{{ base }}#contact">Get in touch</a>
+
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="{{ base }}#work" style="--i:0">Work</a>
+    <a href="{{ base }}#career" style="--i:1">Career</a>
+    <a href="{{ base }}#services" style="--i:2">Services</a>
+    <a href="{{ '/blog/' | relative_url }}" style="--i:3">Blog</a>
+    <a href="{{ base }}#contact" style="--i:4">Get in touch</a>
+  </nav>
+</div>

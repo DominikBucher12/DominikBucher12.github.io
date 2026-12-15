@@ -1,30 +1,9 @@
 ---
-layout: compress
+layout: default
 ---
-
-<!DOCTYPE html>
-<html>
-{% include head.html %}
-
-<body>
-    <section class="hero is-fullheight has-text-centered has-background-black-ter">
-        <div class="hero-body">
-            <div class="container">
-                <h1 class="title is-1 is-uppercase has-text-weight-bold has-text-white">
-                    {{page.title}}
-                </h1>
-                <h3 class="is-uppercase has-text-weight-medium is-marginless has-text-grey-light">
-                    {{content}}
-                </h3>
-                <hr>
-                <div class="columns is-marginless is-inline-flex-desktop">
-                    <a href="{{site.url}}{{site.baseurl}}/"
-                        class="button is-white column is-rounded is-outlined is-uppercase has-text-weight-normal">Home</a>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-</body>
-
-</html>
+<section class="notfound wrap">
+  <p class="prompt"><span class="prompt__host">{{ site.handle }}</span> <span class="prompt__sign">&gt;</span> open {{ "this-page" }}<span class="cursor" aria-hidden="true"></span></p>
+  <h1 class="notfound__code">404</h1>
+  <p class="notfound__text">No such file or directory. The page you were looking for isn't here.</p>
+  <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back to the homepage</a>
+</section>

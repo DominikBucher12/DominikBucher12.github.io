@@ -1,0 +1,18 @@
+<ul class="posts">
+  {%- for post in include.posts %}
+  {%- assign words = post.content | number_of_words -%}
+  {%- assign minutes = words | divided_by: 180 | at_least: 1 %}
+  <li class="reveal" style="--d:{{ forloop.index0 }}">
+    <a class="post-row" href="{{ post.url | relative_url }}">
+      <time class="post-row__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+      <span class="post-row__body">
+        <span class="post-row__title">{{ post.title }}</span>
+        {%- if post.description and post.description != "" %}
+        <span class="post-row__desc">{{ post.description | strip_html | truncate: 150 }}</span>
+        {%- endif %}
+      </span>
+      <span class="post-row__meta">{{ minutes }} min {% include icon.html name="arrow" %}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
