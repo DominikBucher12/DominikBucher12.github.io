@@ -1,0 +1,8 @@
+{
+  "name": "develodom-site",
+  "private": true,
+  "scripts": {
+    "build": "JEKYLL_ENV=production LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 bundle exec jekyll build",
+    "deploy": "npm run build && cf deploy _site"
+  }
+}
