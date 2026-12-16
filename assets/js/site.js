@@ -224,6 +224,52 @@
     window.matchMedia('(min-width: 761px)').addEventListener('change', function () { setMenu(false); });
   }
 
+  /* ---------- Theme: dark or light ---------- */
+
+  // <html data-theme> is already set by the inline script in the head. Here the
+  // switch in the nav flips it and remembers the choice; until someone uses the
+  // switch, the page follows the system setting.
+  var themeButtons = document.querySelectorAll('[data-theme-toggle]');
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function savedTheme() {
+    try { return localStorage.getItem('theme'); } catch (error) { return null; }
+  }
+  function paintTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
+    each(themeButtons, function (button) {
+      button.setAttribute('aria-label', 'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' theme');
+    });
+  }
+  function setTheme(theme, animate) {
+    if (animate && !reduceMotion && document.startViewTransition) {
+      document.startViewTransition(function () { paintTheme(theme); });
+    } else {
+      paintTheme(theme);
+    }
+  }
+
+  paintTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+  each(themeButtons, function (button) {
+    button.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', next); } catch (error) { /* private mode: the choice lasts for this page */ }
+      setTheme(next, true);
+    });
+  });
+
+  if (window.matchMedia) {
+    var systemLight = window.matchMedia('(prefers-color-scheme: light)');
+    var followSystem = function (event) {
+      var saved = savedTheme();
+      if (saved !== 'light' && saved !== 'dark') setTheme(event.matches ? 'light' : 'dark', false);
+    };
+    if (systemLight.addEventListener) systemLight.addEventListener('change', followSystem);
+    else if (systemLight.addListener) systemLight.addListener(followSystem);
+  }
+
   /* ---------- Cards: light follows the pointer ---------- */
 
   if (window.matchMedia('(hover: hover)').matches) {
